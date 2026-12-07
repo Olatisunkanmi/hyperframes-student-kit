@@ -12,14 +12,5 @@
         ]
       }
     ]
-  },
-  "permissions": {
-    "additionalDirectories": ["/Users/olatisun/Desktop/muse"],
-    "allow": [
-      "Edit(//Users/olatisun/Desktop/muse/my-videos/**)",
-      "Write(//Users/olatisun/Desktop/muse/my-videos/**)",
-      "Edit(//Users/olatisun/Desktop/muse/plans/**)",
-      "Write(//Users/olatisun/Desktop/muse/plans/**)"
-    ]
   }
 }

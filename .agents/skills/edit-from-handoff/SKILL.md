@@ -15,7 +15,7 @@ You may be a fresh session. Everything you need is in the handoff folder and thi
 
 | Input | Required | Notes |
 |---|---|---|
-| `handoff_dir` | yes | Absolute path to the handoff folder, e.g. `/Users/olatisun/Desktop/muse/my-videos/2026-12-01/` |
+| `handoff_dir` | yes | Absolute path to the handoff folder, e.g. `~/muse/my-videos/2026-12-01/` |
 
 The folder holds:
 - `handoff.json`: what this video is (plan id, slot id, date, series week, pillar, hook, topic, status, history)
