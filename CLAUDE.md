@@ -28,6 +28,8 @@ For one stage, load the matching local skill:
 | A content-led short: treatments chosen per line (cards, acronym build, split screen, punch words, transitions) | `free-form` |
 | B-roll-heavy vlogs from a folder of clips plus a voiceover | `vlog-edit` |
 | Standalone short clips cut from a finished video's original recordings | `clip-harvest` |
+| A handoff folder from muse (edit-brief.json) | `edit-from-handoff` |
+| Commit and push; keep STUDIO-FOUNDATION.md current (every push) | `studio-ship` |
 | Existing May Shorts example maintenance | `short-form-video` |
 | New motion-graphics video from a brief | `make-a-video` |
 | Website-inspired compositions | `website-to-hyperframes` |
