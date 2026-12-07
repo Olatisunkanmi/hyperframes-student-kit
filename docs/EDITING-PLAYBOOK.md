@@ -105,6 +105,8 @@ Rules that came from mistakes:
 - **Never white on light.** Measure the pixels behind every caption.
 - Position: on the seam in a split, on the shirt in a punch-in (not the jaw), and in a clear zone when the shot is text to read.
 - **Never over the mouth or chin,** least of all in the first second, when the viewer decides whether the person on screen is real. A caption that runs across a cut moves to the new shot's spot on the cut frame.
+- **Hook text is not a caption.** Headline overlays ("Post it anyway") use the font-pairing guide: `content-guides/text-hook-fonts/FONT-PAIRING.md`.
+- **The first 3 seconds** (first frame, hook card wording, sound) follow the hooks playbook: `content-guides/hooks/HOOKS.md`.
 
 ## Music and sound effects
 

@@ -36,5 +36,11 @@
       "w": 1080,
       "h": 1920
     }
+  },
+  "textHooks": {
+    "guide": "content-guides/text-hook-fonts/FONT-PAIRING.md",
+    "fonts": "content-guides/text-hook-fonts/fonts",
+    "scope": "hook text and title overlays only; captions, lower-third, monogram, bumper, outro and thumbnails keep the brand fonts",
+    "defaultPair": "brand-safe"
   }
 }

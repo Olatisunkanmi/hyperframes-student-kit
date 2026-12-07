@@ -98,6 +98,9 @@ Before choosing anything, write `<project>/PLAN.md` with three parts, following
 Add a beat sheet to `PLAN.md`: one row per treated moment with the spoken words, the treatment, the
 transition, and one sentence of reason tied to the line's job. Then check it against the budget and
 variety rules in the intuition guide and revise. Choose the accent colour from the footage or brand.
+For any hook text or title overlay, pick its font pair and hero/accent split from
+`content-guides/text-hook-fonts/FONT-PAIRING.md` and add the pair id to the beat sheet. Plan the first 3 seconds with `content-guides/hooks/HOOKS.md`
+sections 7-9 and note the first-frame type in the beat sheet.
 
 Show the beat sheet and ask before rendering:
 

@@ -68,6 +68,9 @@ trusting a zero filler count. Tools: `luts/` (grade), `scripts/sound-design.mjs`
 Brand: if `brand/BRAND.md` exists, read it before choosing colours, fonts, captions, or lower-thirds
 (tokens in `brand/brand.json`, fonts in `brand/fonts`; Space Grotesk is NOT in the renderer's auto font list, so
 embed with @font-face). Every count-up number needs counter sound (`scripts/lib/counter-ticks.mjs`).
+Hook text and title overlays (not captions): before setting any, read `content-guides/text-hook-fonts/FONT-PAIRING.md`
+and follow its procedure (hero + accent pair, sizes, safe zone, checklist); record the pair id in `VERIFY.md`. The library is brand-approved for hook text (palette colours only; see BRAND.md).
+The first 3 seconds of every edit (first frame, hook card, opening sound) follow `content-guides/hooks/HOOKS.md` sections 7-9 (freeze-frame test, alignment).
 Grade every video gently with `node scripts/grade-clean.mjs <project>` (open `--preview` first). Face first: no caption, panel, or lower-third
 may cover the speaker's mouth or chin (tune `crop4x5Y`). After EVERY render run `node scripts/watch-render.mjs <render>` and open every
 sheet before reporting; fix what you see. Drafts render at the default draft quality on purpose; the approved final renders `--quality high`.

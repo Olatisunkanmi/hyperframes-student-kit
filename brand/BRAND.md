@@ -39,6 +39,12 @@ raise a conflict with the user rather than silently breaking or silently followi
 - Captions: Inter SemiBold white on a navy bar; numbers in amber. The earlier word-pop style is retired for brand work.
 - Lower-third sits BELOW the captions; the top band of the frame stays free for graphics, the face stays clear.
 - Fonts are embedded from `brand/fonts` (the renderer's auto-list does not include Space Grotesk).
+- **Text hooks (user decision, 2026-12-06):** hook text and title overlays use the text-hook font library,
+  `content-guides/text-hook-fonts/FONT-PAIRING.md` (any pair; `brand-safe` = Space Grotesk + Inter
+  is the default when nothing else fits). This overrides the guide's "no fonts outside the palette" for hook text ONLY.
+  Colours stay in the palette (navy on paper, paper on navy; accent teal on paper large-only, or amber on navy).
+  Captions, lower-third, monogram, bumper, outro card and thumbnails keep Space Grotesk and Inter. Fonts are embedded
+  from that folder's `fonts/` (copy to `<project>/assets/text-hook-fonts/`, rules in `fonts/fonts.css`).
 - Default format for brand work is 4:5, BUT ask which platform/format at the start of EVERY new video (LinkedIn 4:5, TikTok/Reels/Shorts 9:16, ...). Never assume.
 - Lower-third title is "Software Engineer" (user decision; the guide's "Backend Engineer" is overridden).
 - Hook first, then the 2 s monogram bumper, then the body (user decision). Outro card appended after the body.

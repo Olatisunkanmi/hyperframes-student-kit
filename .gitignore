@@ -45,3 +45,6 @@ Thumbs.db
 !examples/showcase/curiosity-reel-1.mp4
 !examples/showcase/ais-live-ad.mp4
 luts/*.cube
+
+# Switzer (ITF Free Font License) may not be redistributed: keep it out of git
+content-guides/text-hook-fonts/fonts/switzer-*.woff2

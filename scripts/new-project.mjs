@@ -42,7 +42,7 @@ copyFileSync(rawPath, join(projectDir, "assets/raw.mp4"));
 copyFileSync(gsap, join(projectDir, "assets/gsap.min.js"));
 copyFileSync(join(root, "examples/starter/hyperframes.json"), join(projectDir, "hyperframes.json"));
 writeFileSync(join(projectDir, "meta.json"), JSON.stringify({ id: slug, name: slug, width: 1080, height: 1350, fps: 30 }, null, 2) + "\n");
-writeFileSync(join(projectDir, "DESIGN.md"), `# ${slug}\n\nVisual identity: see ../../brand/BRAND.md and ../../brand/brand.json (tokens, fonts, captions, lower-third, hook-first order, bumper, outro).\nDo not use colours or fonts outside the brand file. Format is chosen per video (ask the user); record it in VERIFY.md.\n`);
+writeFileSync(join(projectDir, "DESIGN.md"), `# ${slug}\n\nVisual identity: see ../../brand/BRAND.md and ../../brand/brand.json (tokens, fonts, captions, lower-third, hook-first order, bumper, outro).\nDo not use colours or fonts outside the brand file, except hook text and title overlays, which use the text-hook font library (BRAND.md "Text hooks"). Format is chosen per video (ask the user); record it in VERIFY.md.\n`);
 const vj = readFileSync(join(root, "templates/brand-video/video.json"), "utf8").replace("TODO-slug", slug);
 writeFileSync(join(projectDir, "video.json"), vj);
 copyFileSync(join(root, "templates/brand-video/beats.mjs"), join(projectDir, "beats.mjs"));

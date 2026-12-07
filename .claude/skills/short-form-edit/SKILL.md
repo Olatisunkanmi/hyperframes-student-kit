@@ -192,7 +192,9 @@ and sound. Do not mistake a small object on a blank slide for premium design.
 ### Make the reel entertaining through layers and actions
 
 Give the eye one clear attention target. Use depth, occlusion, light, and camera
-movement when they make the action easier to follow. Keep typography readable
+movement when they make the action easier to follow. Keep typography readable (hook text and title overlays: follow
+`content-guides/text-hook-fonts/FONT-PAIRING.md`)
+The opening seconds follow `content-guides/hooks/HOOKS.md` (first frame, hook card, sound, hook check).
 and use dimensional treatment only when the chosen material world calls for it.
 For a paper brief, inspect fibers, edges, folds, contact shadows, and perspective
 in the encoded output. These are conditional craft checks, not universal style rules.
