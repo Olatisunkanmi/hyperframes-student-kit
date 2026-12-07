@@ -71,6 +71,16 @@ for all of those (every count-up number gets rising ticks plus a landing sound).
 - `voice`: optional voice-master settings, `{ "lufs": -16.5, "tp": -2, "level": true }`. `lufs` sets the loudness target, `level` evens out volume drift, and `tp` lowers the true-peak ceiling (default -1.5). Set `tp: -2` when the loudness gate fails on a true peak just over -1 dBFS: an SFX cue landing on a voice peak adds up to about 0.5 dB, which the default ceiling leaves no room for.
 - `music`: `{ "file": "assets/track.mp3" }` for real music (record its source and licence in VERIFY.md); the synth pad is a placeholder.
 
+- `"look": "tiktok"` (with `--format 9x16` only) dresses the core for TikTok, from `style-library/02-kallaway` with the
+  brand fonts and amber (`scripts/lib/builder/looks.mjs`): 3-word captions in a dark glass pill where the spoken word lights
+  amber and pops, a glowing hook card at the top during the cold open (`"hookCard": {"text": "..."}`, 7 words or fewer;
+  without it the card shows the spoken hook and captions skip those words), zoom cuts at caption breaks about every 4.5 s
+  (`"zoomCuts": false` to stop), and TikTok safe zones (nothing below y 1520, right of x 930 or above y 200; captions at
+  `"capTop"`, default 1300, below the chin). Bumper, outro and lower-third keep their own settings; a TikTok brief usually
+  sets bumper 0 and lowerThird false. `scripts/make-clips.mjs` takes the same `"look": "tiktok"` in clips.json (still captions,
+  one still per spoken word, optional per-clip `"hookCard"` and `"hookSeconds"`, and `"hookPair"` to set the card in a text-hook font pair from
+  FONT-PAIRING.md: `"hero | accent"`, or `"main *word* | subline"` for talking-emphasis; see `scripts/lib/hook-card.mjs`).
+
 ## After every render
 `node scripts/watch-render.mjs <render.mp4>` samples one frame per second into contact sheets (`review/watch/<name>/sheet-N.png`); open every
 sheet. `--faces --at t1,t2` gives full-size crops of the face/caption band (4:5 layout). Check the face is clear, no blank or half-built
@@ -92,3 +102,10 @@ user asks, and re-skin to the brand tokens first. The older skills (`edit-video`
 own workflows. The builder is inline-composition only, so `validate-beat-sync.mjs` does not apply; beat timing comes from transcript
 anchors and is checked on rendered frames. `short-form-edit`'s planning files (`plan.json`, `OPEN-LOOPS.json`, footage ledger) are not
 produced by `build-video`: create them only when that skill's gates are explicitly required.
+
+## Screen captures of an app (`scripts/capture-app.mjs`)
+For documentary videos that show the speaker's own app: `node scripts/capture-app.mjs <capture.json> [--dry-run]` opens
+the app in headless Chrome, walks the listed steps and saves screenshots and short screen recordings with a
+`manifest.json` that ties each capture to a script beat and spoken line (format in the script's header). It logs in only
+on local or test hosts, with credentials from environment variables. Use demo or seeded data only. `edit-from-handoff`
+places the captures at their lines (TikTok jobs, `screens` in the brief).

@@ -2,6 +2,7 @@
 //
 // The core owns everything that is the same in every video: brand fonts and tokens, the video + voice master audio,
 // captions (navy bar), lower-third, slow camera push, count-up tweens, bumper, outro, and the cues for all of those.
+// video.json "look" picks the dressing (scripts/lib/builder/looks.mjs): "brand" (default) or "tiktok" (9x16 only).
 // video.json can switch three of those off for a style pack that brings its own (see style-library/03-kinetic-serif):
 //   "captions": false, "lowerThird": false, "camera": false
 // Per-video graphics come from <project>/beats.mjs, a module whose default export is
@@ -22,6 +23,7 @@ import { pathToFileURL } from "node:url";
 import { layoutFor } from "./layout.mjs";
 import { captionGroups, finalWords, loadWords, makeFind, normWord } from "./timeline.mjs";
 import { readMeta } from "./base.mjs";
+import { lookOf, tiktokCss, tiktokHookHtml, tiktokJs, TIKTOK_CAPTION_WORDS } from "./looks.mjs";
 import { renderMotionReview } from "../freeform/review.mjs";
 
 const r2 = (n) => +n.toFixed(2);
@@ -29,6 +31,8 @@ const cue = (t, sfx, gain, why) => ({ t: +Math.max(0, t).toFixed(3), sfx, gain, 
 
 export async function compose({ dir, root, cfg, format, sfx = false, music = false }) {
   const layout = layoutFor(format);
+  const look = lookOf(cfg), TT = look === "tiktok";
+  if (TT && format !== "9x16") throw new Error(`look "tiktok" is built for --format 9x16 only (got ${format})`);
   const brand = JSON.parse(readFileSync(join(root, cfg.brand), "utf8"));
   const C = brand.colors;
   const fontDir = join(root, "brand/fonts");
@@ -72,10 +76,14 @@ export async function compose({ dir, root, cfg, format, sfx = false, music = fal
 
   // captions: navy bar; emphasis words (numbers) in amber, which is legal as text only on navy
   const emph = new Set(cfg.emphasis.map(normWord));
-  const groups = cfg.captions === false ? [] : captionGroups(words, TOTAL);
+  // tiktok look without a written hook card: the card shows the spoken hook, so captions skip the hook words
+  const capWordsIn = TT && !cfg.hookCard?.text ? words.filter((w) => w.part !== "hook") : words;
+  const groups = cfg.captions === false ? [] : captionGroups(capWordsIn, TOTAL, TT ? TIKTOK_CAPTION_WORDS : 4);
   const capHtml = groups.map((g, gi) => `<div class="cg" id="cg-${gi}"><div class="cgb">${g.words.map((w) => `<span class="${emph.has(normWord(w.text)) ? "w ac" : "w"}">${w.text.replace(/[.,:]$/, "")}</span>`).join(" ")}</div></div>`).join("");
 
-  const runtime = { H, TOTAL, OUTRO, K: layout.k, A: Object.fromEntries(Object.entries(A).map(([k, v]) => [k, [r2(v.start), r2(v.end)]])), caps: groups.map((g) => [r2(g.start), r2(g.end)]), counters };
+  const runtime = { H, TOTAL, OUTRO, K: layout.k, A: Object.fromEntries(Object.entries(A).map(([k, v]) => [k, [r2(v.start), r2(v.end)]])), caps: groups.map((g) => [r2(g.start), r2(g.end)]), counters,
+    capWords: TT ? groups.map((g) => g.words.map((w) => [r2(w.start), r2(w.end), emph.has(normWord(w.text)) ? 1 : 0])) : [] };
+  const hookHtml = TT ? tiktokHookHtml({ cfg, words, H, emph, normWord, r2 }) : "";
   const FONT = (f) => `@font-face{font-family:'${f.family}';font-weight:${f.weight};src:url('assets/brand/${f.file}') format('woff2')}`;
   const fmt = `${layout.W}x${layout.H}`;
 
@@ -114,10 +122,11 @@ html,body{width:${layout.W}px;height:${layout.H}px;overflow:hidden;background:#0
 #outro .mono{width:240px;height:240px;border-radius:54px;font-size:134px;border-width:4px}
 #bump .bar,#outro .bar{position:relative;margin-top:44px;width:200px}
 #outro .tag{margin-top:44px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:68px;color:#fff;letter-spacing:-.02em}
+${TT ? tiktokCss({ C, cfg }) : ""}
 ${b.css ?? ""}
 </style></head><body>
 <div id="main" data-composition-id="${cfg.slug}" data-start="0" data-duration="${TOTAL}" data-width="${layout.W}" data-height="${layout.H}">
-  <div id="vwrap"><video id="v" data-start="0" data-duration="${TOTAL}" data-track-index="0" src="${layout.base}" muted playsinline></video></div>
+  ${TT ? '<div id="vzoom">' : ""}<div id="vwrap"><video id="v" data-start="0" data-duration="${TOTAL}" data-track-index="0" src="${layout.base}" muted playsinline></video></div>${TT ? "</div>" : ""}
   <audio id="a" data-start="0" data-duration="${TOTAL}" data-track-index="1" src="assets/voice.master.wav" data-volume="1"></audio>
 ${WITH_SFX ? `  <audio id="sfx" data-start="0" data-duration="${TOTAL}" data-track-index="10" src="assets/sfx.stem.wav" data-volume="1" data-loudness-exempt></audio>` : ""}
 ${WITH_MUSIC ? `  <audio id="music" data-start="0" data-duration="${TOTAL}" data-track-index="11" src="assets/music.stem.wav" data-volume="1" data-loudness-exempt></audio>` : ""}
@@ -132,6 +141,7 @@ ${BUMPER ? `  <div id="bump" class="full clip" data-start="${H}" data-duration="
 ${OUTRO ? `  <div id="outro" class="full clip" data-start="${r2(TOTAL - OUTRO)}" data-duration="${OUTRO}" data-track-index="13">
     <div class="mono" id="omono">${brand.monogram}</div><div class="tag" id="otag">${cfg.outro.text}</div><div class="bar" id="obar"></div>
   </div>` : ""}
+${hookHtml}
 ${groups.length ? `  <div id="caps" class="clip" data-start="0" data-duration="${TOTAL}" data-track-index="8">${capHtml}</div>` : ""}
 
 <script>
@@ -140,7 +150,7 @@ function T(k,i){return A[k][i||0];}
 gsap.set('.panel',{scale:C.K});
 var tl=gsap.timeline({paused:true});
 // camera: hook punch, then slow push on the wrapper
-${cfg.camera === false ? "// camera owned by beats.mjs" : `tl.fromTo('#vwrap',{scale:1.06},{scale:1,duration:C.H,ease:'power2.out'},0);
+${cfg.camera === false ? "// camera owned by beats.mjs" : `tl.fromTo('#vwrap',{scale:${TT ? 1.12 : 1.06}},{scale:1,duration:C.H,ease:'power2.out'},0);
 tl.fromTo('#vwrap',{scale:1},{scale:1.035,duration:C.TOTAL-C.H,ease:'none'},C.H);`}
 ${counters.length ? `// COUNTERS (same config as the counter sound cues)
 C.counters.forEach(function(c){var o={v:c.from};var el=document.getElementById(c.id);
@@ -165,10 +175,11 @@ C.caps.forEach(function(c,i){var el='#cg-'+i;
  tl.fromTo(el,{opacity:0,y:12},{opacity:1,y:0,duration:.12,ease:'power2.out'},c[0]-0.02);
  tl.to(el,{opacity:0,duration:.08,ease:'power2.in'},c[1]-0.08);
  tl.set(el,{opacity:0},c[1]);});
+${TT ? tiktokJs({ hasHook: !!hookHtml, zoomCuts: cfg.zoomCuts !== false, amber: C.amber }) : ""}
 window.__timelines=window.__timelines||{};window.__timelines['${cfg.slug}']=tl;
 </script></div></body></html>`;
   writeFileSync(join(dir, "index.html"), html);
   const metaPath = join(dir, "meta.json");
   if (existsSync(metaPath)) writeFileSync(metaPath, JSON.stringify({ ...JSON.parse(readFileSync(metaPath, "utf8")), width: layout.W, height: layout.H }, null, 2) + "\n");
-  return { format, size: fmt, H, BUMPER, OUTRO, TOTAL, counters: counters.map((c) => `${c.id}: ${c.from}->${c.to} @${r2(c.start)}s`), cues: cues.length, motion: review, sfx: WITH_SFX, music: WITH_MUSIC };
+  return { format, look, size: fmt, H, BUMPER, OUTRO, TOTAL, counters: counters.map((c) => `${c.id}: ${c.from}->${c.to} @${r2(c.start)}s`), cues: cues.length, motion: review, sfx: WITH_SFX, music: WITH_MUSIC };
 }
