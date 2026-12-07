@@ -32,6 +32,8 @@ No key is required for `npm test`, starter preview, or starter rendering.
 For speech-free sources, supply a separate audio track before using the cutting
 renderers: they expect one video stream and one audio stream.
 
+Running the kit on a private server instead of a laptop (4K edits need 24-32 GB RAM): see [VPS.md](VPS.md).
+
 ## Studio workflow additions
 
 - **Local transcription (optional, free):** `brew install whisper-cpp`, download `ggml-small.en.bin` to `~/.cache/whisper-cpp/`
